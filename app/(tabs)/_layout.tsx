@@ -1,76 +1,63 @@
-import React from "react";
 import { Tabs } from "expo-router";
+import React from "react";
+
+// Iconlarni import qilish
 import {
   HomeFillIcon,
   HomeIcon,
   MessangerFillIcon,
   MessangerOutlineIcon,
+  ProfileFillIcon,
   Reelscon,
   ReelsFillIcon,
   SearchIcon,
-  ProfileFillIcon,
 } from "@/constants/icons";
 
-const layout = () => {
+const Layout = () => {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "",
+    <>
+      <Tabs
+        screenOptions={{
           headerShown: false,
-          tabBarLabel: () => null,
-          tabBarIcon: ({ focused }) => (
-            <>{focused ? <HomeFillIcon /> : <HomeIcon />}</>
-          ),
+          tabBarShowLabel: false,
         }}
-      />
-      <Tabs.Screen
-        name="reels"
-        options={{
-          title: "",
-          headerShown: false,
-          tabBarLabel: () => null,
-          tabBarIcon: ({ focused }) => (
-            <>{focused ? <ReelsFillIcon /> : <Reelscon />}</>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="messages"
-        options={{
-          title: "",
-          headerShown: false,
-          tabBarLabel: () => null,
-          tabBarIcon: ({ focused }) => (
-            <>{focused ? <MessangerOutlineIcon /> : <MessangerFillIcon />}</>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="search"
-        options={{
-          title: "",
-          headerShown: false,
-          tabBarLabel: () => null,
-          tabBarIcon: () => <SearchIcon />,
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "",
-          headerShown: false,
-          tabBarLabel: () => null,
-          tabBarIcon: () => <ProfileFillIcon />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            tabBarIcon: ({ focused }) =>
+              focused ? <HomeFillIcon /> : <HomeIcon />,
+          }}
+        />
+        <Tabs.Screen
+          name="reels"
+          options={{
+            tabBarIcon: ({ focused }) =>
+              focused ? <ReelsFillIcon /> : <Reelscon />,
+          }}
+        />
+        <Tabs.Screen
+          name="messages"
+          options={{
+            tabBarIcon: ({ focused }) =>
+              focused ? <MessangerOutlineIcon /> : <MessangerFillIcon />,
+          }}
+        />
+        <Tabs.Screen
+          name="search"
+          options={{
+            tabBarIcon: () => <SearchIcon />,
+          }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{
+            tabBarIcon: () => <ProfileFillIcon />,
+          }}
+        />
+      </Tabs>
+    </>
   );
 };
 
-export default layout;
+export default Layout;
